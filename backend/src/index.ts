@@ -3,6 +3,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { requestLogger } from './middlewares/logger';
 import { errorHandler } from './middlewares/errorHandler';
+import modsRouter from './routes/mods';
+import snapshotsRouter from './routes/snapshots';
 
 // Load environment variables from .env file
 dotenv.config();
@@ -34,6 +36,10 @@ app.get('/api/test-error', (req, res, next) => {
   error.statusCode = 400; // Bad Request
   next(error); // Pass the error along to our error handler middleware
 });
+
+// API Routes
+app.use('/api/mods', modsRouter);
+app.use('/api/snapshots', snapshotsRouter);
 
 // Register the global error handler middleware (must be registered last!)
 app.use(errorHandler);
